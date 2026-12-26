@@ -1,3 +1,4 @@
+// Lista inicial de contactos
 let contacts = [
     {
         name: "Maxwell Wright",
@@ -16,13 +17,21 @@ let contacts = [
     }
 ];
 
+// Variables para almacenar los datos del nuevo contacto, introducidos por el usuario
+let newName = window.prompt("¿Cuál es el nombre del contacto?", "Maisie Haley");
+let newPhone = window.prompt("¿Cuál es el número de teléfono", "0913 531 3030");
+let newEmail = window.prompt("¿Cuál es el correo electrónico?", "risus.Quisque@urna.ca");
+
 let newContact = {
-    name: "Maisie Haley",
-    phone: "0913 531 3030",
-    email: "risus.Quisque@urna.ca"
+    name: newName,
+    phone: newPhone,
+    email: newEmail
 };
 
-contacts.push(newContact);
+contacts.push(newContact); // Se añade el nuevo contacto al arreglo
 
+let lastContact = contacts.length - 1;
+
+// Se muesta en consola el primer y último contacto de la lista
 console.log(`${contacts[0].name} / ${contacts[0].phone} / ${contacts[0].email}`);
-console.log(`${contacts[contacts.length - 1].name} / ${contacts[contacts.length - 1].phone} / ${contacts[contacts.length - 1].email}`);
+console.log(`${contacts[lastContact].name} / ${contacts[lastContact].phone} / ${contacts[lastContact].email}`);
