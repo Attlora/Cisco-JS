@@ -17,21 +17,42 @@ let contacts = [
     }
 ];
 
-// Variables para almacenar los datos del nuevo contacto, introducidos por el usuario
-let newName = window.prompt("¿Cuál es el nombre del contacto?", "Maisie Haley");
-let newPhone = window.prompt("¿Cuál es el número de teléfono", "0913 531 3030");
-let newEmail = window.prompt("¿Cuál es el correo electrónico?", "risus.Quisque@urna.ca");
+let opcion = window.prompt("¿Qué acción desea realizar?\na) Mostrar el primer contacto\nb) Mostrar el último contacto\nc) Agregar nuevo contacto");
 
-let newContact = {
-    name: newName,
-    phone: newPhone,
-    email: newEmail
-};
+if (opcion != null) {
+    switch (opcion) {
+        case "a":
+            window.alert(`${contacts[0].name} / ${contacts[0].phone} / ${contacts[0].email}`);
+            break;
+        case "b":
+            let lastContact = contacts.length - 1;
+            window.alert(`${contacts[lastContact].name} / ${contacts[lastContact].phone} / ${contacts[lastContact].email}`);
+            break;
+        case "c":
+            // Variables para almacenar los datos del nuevo contacto, introducidos por el usuario
+            let newName = window.prompt("¿Cuál es el nombre del contacto?");
+            let newPhone = window.prompt("¿Cuál es el número de teléfono");
+            let newEmail = window.prompt("¿Cuál es el correo electrónico?");
 
-contacts.push(newContact); // Se añade el nuevo contacto al arreglo
+            // Condición agregará el nuevo contacto solo en caso de que todos los campos se hayan ingresado. No se valida que el formato sea el apropiado
+            if ((newName != null && newName != "") && (newPhone != null && newPhone != "") && (newEmail != null && newEmail != "")) {
+                let newContact = {
+                    name: newName,
+                    phone: newPhone,
+                    email: newEmail
+                };
+                contacts.push(newContact); // Se añade el nuevo contacto al arreglo
 
-let lastContact = contacts.length - 1;
-
-// Se muesta en consola el primer y último contacto de la lista
-console.log(`${contacts[0].name} / ${contacts[0].phone} / ${contacts[0].email}`);
-console.log(`${contacts[lastContact].name} / ${contacts[lastContact].phone} / ${contacts[lastContact].email}`);
+                // Se muestra el nuevo contacto, para cofirmar su correcto listado
+                let lastContact = contacts.length - 1;
+                window.alert(`Información del nuevo contacto agregado:
+                    ${contacts[lastContact].name} / ${contacts[lastContact].phone} / ${contacts[lastContact].email}`);
+            } else {
+                window.alert("Es necesario llenar todos los campos con la información del nuevo contacto a agregar.");
+            }
+            break;
+        default: window.alert("Opción no válida.");
+    }
+} else {
+    window.alert("Operación cancelada.")
+}
