@@ -36,16 +36,38 @@ function showAllContacts(contactList) {
     }
 }
 
-let addNewContact = function (contactList, newName, newPhone, newEmail) {
-    if (contactList instanceof Array && newName && newPhone && newEmail) {
-        contacts.push(
-            {
-                name: newName,
-                phone: newPhone,
-                email: newEmail
-            }
-        ); // Se añade el nuevo contacto al arreglo
+function addNewContact(contactList) {
+    if (contactList instanceof Array) {
+        // Variables para almacenar los datos del nuevo contacto, introducidos por el usuario
+        let newName = window.prompt("¿Cuál es el nombre del contacto?");
+        let newPhone = window.prompt("¿Cuál es el número de teléfono");
+        let newEmail = window.prompt("¿Cuál es el correo electrónico?");
+        if (newName && newPhone && newEmail) {
+            contacts.push(// Se añade el nuevo contacto al arreglo
+                {
+                    name: newName,
+                    phone: newPhone,
+                    email: newEmail
+                }
+            );
+        }
     }
+}
+
+let orderContacts = contactList => {
+    let sorted;
+    let value = Number(window.prompt(`Seleccione el ciriterio para ordenar:
+        1) Nombre
+        2) Teléfono
+        3) Correo`));
+
+    switch (value) {
+        case 1: sorted = contactList.sort((a, b) => a.name < b.name ? -1 : 1); break;
+        case 2: sorted = contactList.sort((a, b) => a.phone < b.phone ? -1 : 1); break;
+        case 3: sorted = contactList.sort((a, b) => a.email < b.email ? -1 : 1); break;
+        default: window.alert(`Error`);
+    }
+    return sorted;
 }
 
 while (!isTrue) {
@@ -55,7 +77,8 @@ while (!isTrue) {
         c) Mostrar todos los contactos
         d) Agregar nuevo contacto
         e) Mostrar contacto
-        f) Terminar el programa`);
+        f) Ordenar contactos
+        g) Terminar el programa`);
 
     switch (option) {
         case "a":
@@ -65,16 +88,7 @@ while (!isTrue) {
         case "c":
         case "C": showAllContacts(contacts); break;
         case "d":
-        case "D":
-            {
-                // Variables para almacenar los datos del nuevo contacto, introducidos por el usuario
-                let newName = window.prompt("¿Cuál es el nombre del contacto?");
-                let newPhone = window.prompt("¿Cuál es el número de teléfono");
-                let newEmail = window.prompt("¿Cuál es el correo electrónico?");
-
-                addNewContact(contacts, newName, newPhone, newEmail);
-                break;
-            }
+        case "D": addNewContact(contacts); break;
         case "e":
         case "E":
             {
@@ -83,7 +97,9 @@ while (!isTrue) {
                 break;
             }
         case "f":
-        case "F":
+        case "F": contacts = orderContacts(contacts); break;
+        case "g":
+        case "G":
         case null: isTrue = true; break;
         default: { window.alert("Opción no válida."); }
     }
